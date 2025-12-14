@@ -1,0 +1,82 @@
+{
+  "name": "auto-adr-extension",
+  "displayName": "AutoADR",
+  "description": "AutoADR - AI 기반 코드 설계 선택 및 적용 Extension",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.74.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onCommand:autoadr.openChat"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "autoadr.openChat",
+        "title": "AutoADR: Open Chat",
+        "icon": "$(comment-discussion)"
+      }
+    ],
+    "configuration": {
+      "title": "AutoADR",
+      "properties": {
+        "aiAgent.apiKey": {
+          "type": "string",
+          "default": "",
+          "description": "OpenAI API 키 (환경 변수 OPENAI_API_KEY로도 설정 가능)",
+          "scope": "application"
+        },
+        "aiAgent.apiEndpoint": {
+          "type": "string",
+          "default": "https://api.openai.com/v1/chat/completions",
+          "description": "OpenAI API 엔드포인트 (환경 변수 OPENAI_API_ENDPOINT로도 설정 가능)",
+          "scope": "application"
+        },
+        "aiAgent.outputType": {
+          "type": "string",
+          "enum": ["prompt"],
+          "enumDescriptions": [
+            "명령 프롬프트 출력"
+          ],
+          "default": "prompt",
+          "description": "출력 타입: 'prompt'는 명령 프롬프트를 출력합니다. (현재는 Prompt만 지원됩니다)",
+          "scope": "application"
+        },
+        "aiAgent.reasonTags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [
+            "간결한 코드",
+            "유지보수 용이",
+            "테스트 가능",
+            "확장성",
+            "성능 최적화",
+            "빠른 개발"
+          ],
+          "description": "선택 이유 태그 목록: 프롬프트 생성 시 사용할 수 있는 이유 태그들을 설정합니다",
+          "scope": "application"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.74.0",
+    "@types/node": "16.x",
+    "typescript": "^4.9.4"
+  },
+  "dependencies": {
+    "axios": "^1.6.0"
+  }
+}
+

@@ -1,0 +1,33 @@
+# Dependencies
+node_modules/
+package-lock.json
+
+# Build output
+out/
+*.vsix
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Extension development
+.vscode-test/
+*.code-workspace
+
+# AutoADR data
+.ai/
+
+# TypeScript
+*.tsbuildinfo
+
